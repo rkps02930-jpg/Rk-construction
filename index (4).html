@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RK Constructions | Building Your Vision. Creating Your Future.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#fdb913; --yellow-d:#e5a50a;
+  --ink:#141414; --ink-2:#1d1d1d; --ink-3:#2a2a2a;
+  --paper:#ffffff; --soft:#f3f3f3; --line:#e4e4e4;
+  --muted:#6b6b6b; --muted-d:#b9b9b9;
+  --radius:6px;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.brand,.btn{font-family:Barlow,Inter,system-ui,Arial,sans-serif}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:inline-block;flex:none}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 20px;border-radius:4px;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-y:hover{background:var(--yellow-d)}
+.btn-o{border-color:var(--yellow);color:var(--yellow);background:transparent}
+.btn-o:hover{background:var(--yellow);color:var(--ink)}
+.btn-sm{padding:8px 16px;font-size:13px}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:760px;color:#fff;background:
+  linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.35) 100%),
+  linear-gradient(180deg,#3a3a3a 0%,#1a1a1a 60%,#0d0d0d 100%);
+  display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;right:0;bottom:0;width:62%;height:78%;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+.nav{position:relative;z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1}
+.brand-mark{width:40px;height:40px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px;border-radius:3px;letter-spacing:-.04em}
+.brand b{display:block;font-size:19px;letter-spacing:.01em}
+.brand small{display:block;font-size:9px;letter-spacing:.2em;font-weight:500;color:var(--muted-d);margin-top:3px}
+.nav ul{display:flex;gap:34px;font-size:13px;font-weight:500}
+.nav ul a{padding:6px 0;border-bottom:2px solid transparent;color:#ddd}
+.nav ul a:hover,.nav ul a.on{color:var(--yellow);border-color:var(--yellow)}
+.burger{display:none;background:none;border:1.5px solid #555;color:#fff;width:42px;height:42px;border-radius:4px;cursor:pointer;font-size:20px}
+.hero-body{position:relative;z-index:5;flex:1;display:flex;align-items:center;padding:60px 0 90px}
+.hero-body .eyebrow{color:#e9e9e9;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;font-weight:700;max-width:620px;letter-spacing:-.01em}
+.hero p{max-width:480px;margin:22px 0 28px;color:#d6d6d6;font-size:14.5px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.scroll{position:absolute;left:0;right:0;bottom:26px;z-index:5;font-size:10px;letter-spacing:.2em;color:#cfcfcf;display:flex;align-items:center;gap:10px}
+.scroll::before{content:"";width:1px;height:28px;background:var(--yellow)}
+
+/* ===== STATS ===== */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{display:flex;align-items:center;gap:14px;padding:26px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .ico{font-size:34px;color:var(--yellow)}
+.stat strong{display:block;font-family:Barlow,sans-serif;font-size:24px;line-height:1.1;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* ===== ABOUT ===== */
+.about{padding:80px 0;background:#fff}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-img{position:relative;aspect-ratio:4/3;border-radius:var(--radius);background:linear-gradient(135deg,#8c8c8c,#4a4a4a 55%,#2c2c2c);overflow:hidden}
+.about-img::before{content:"";position:absolute;inset:18% 8% 0 8%;background:linear-gradient(180deg,#d8d8d8,#9a9a9a);clip-path:polygon(0 25%,100% 0,100% 100%,0 100%);opacity:.55}
+.badge{position:absolute;left:0;bottom:18px;background:var(--ink);border:2px solid var(--yellow);border-left:0;color:#fff;padding:14px 18px;font-family:Barlow,sans-serif;font-weight:600;letter-spacing:.18em;font-size:12px;line-height:1.9}
+.about .eyebrow{margin-bottom:12px}
+.about h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin-bottom:18px}
+.about p{color:#555;font-size:14px;margin-bottom:14px;max-width:520px}
+.about .btn{margin-top:10px}
+
+/* ===== SERVICES ===== */
+.services{background:var(--soft);padding:70px 0 80px}
+.sec-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin-top:10px}
+.sec-head p{font-size:14px;color:#555}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:#fff;border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05);position:relative;min-height:128px}
+.svc .n{font-family:Barlow,sans-serif;color:var(--yellow);font-weight:700;font-size:15px;grid-column:1}
+.svc .ico{font-size:30px;grid-column:1;grid-row:2;color:var(--ink)}
+.svc h3{font-size:15px;grid-column:2;grid-row:1/3;align-self:start}
+.svc p{font-size:12.5px;color:var(--muted);grid-column:2;grid-row:2;margin-top:24px}
+.svc .go{position:absolute;right:18px;bottom:14px;color:var(--yellow);font-size:18px}
+.svc{grid-template-columns:34px 1fr}
+.svc .n{grid-row:1}
+.svc h3{grid-row:1;margin-top:0}
+.svc p{grid-row:2;margin-top:0}
+.svc .ico{grid-row:2;align-self:start;margin-top:2px}
+.svc .n{grid-column:1}
+
+/* ===== PROJECTS ===== */
+.projects{background:var(--ink-2);color:#fff;padding:70px 0 80px}
+.projects .sec-head p{color:var(--muted-d)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pill{font-size:11px;font-weight:500;padding:6px 16px;border-radius:30px;border:1px solid #4a4a4a;background:#2b2b2b;color:#ddd;cursor:pointer;font-family:Inter,sans-serif}
+.pill.on,.pill:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.proj-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:210px;gap:16px}
+.proj{position:relative;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 100%),linear-gradient(135deg,#6e6e6e,#2e2e2e);border:1px solid #333}
+.proj:nth-child(2){background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 100%),linear-gradient(135deg,#5b6770,#262c30)}
+.proj:nth-child(3){background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 100%),linear-gradient(135deg,#7a6a52,#2d261d)}
+.proj:nth-child(4){background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 100%),linear-gradient(135deg,#6a5e4c,#251f18)}
+.proj:nth-child(5){background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 100%),linear-gradient(135deg,#4d5d66,#1f282d)}
+.proj.big{grid-row:span 2}
+.proj .tag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.proj h3{font-size:17px;margin:2px 0}
+.proj .loc{font-size:12px;color:#d0d0d0}
+.proj p{font-size:12px;color:#c8c8c8;margin-top:6px;max-width:300px}
+.proj.hide{display:none}
+.proj-grid.filtered .proj{grid-row:auto}
+
+/* ===== WHY ===== */
+.why{background:#fff;padding:60px 0;border-bottom:1px solid var(--line)}
+.why .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.why h2{font-size:26px;line-height:1.15;margin-top:8px}
+.why-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.why-item{text-align:left;border-left:1px solid var(--line);padding-left:14px}
+.why-item .ico{font-size:28px;color:var(--yellow);margin-bottom:8px}
+.why-item h4{font-size:12.5px;line-height:1.25;margin-bottom:4px}
+.why-item p{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* ===== PROCESS ===== */
+.process{background:#fff;padding:50px 0 60px;border-bottom:1px solid var(--line)}
+.process .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px}
+.process h2{font-size:30px;line-height:1.1;margin:8px 0 10px}
+.process .lead{font-size:12.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative;align-self:center}
+.steps::before{content:"";position:absolute;top:15px;left:15px;right:15px;border-top:1.5px dashed #d2d2d2}
+.step{position:relative}
+.step .num{position:relative;width:30px;height:30px;border-radius:50%;background:var(--yellow);font-family:Barlow,sans-serif;font-weight:700;font-size:12px;display:grid;place-items:center;margin-bottom:10px}
+.step h4{font-size:12.5px;margin-bottom:4px}
+.step p{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* ===== TESTIMONIALS ===== */
+.testi{background:#fff;padding:60px 0 70px}
+.testi .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.testi h2{font-size:30px;line-height:1.1;margin-top:8px}
+.t-wrap{display:flex;align-items:center;gap:14px}
+.t-track{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.t-card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.t-card .q{font-family:Barlow,sans-serif;font-size:38px;line-height:.6;color:var(--yellow);height:20px}
+.t-card p{font-size:12px;color:#555;margin:6px 0 12px;font-style:italic}
+.t-card strong{display:block;font-size:12px}
+.t-card span{font-size:11px;color:var(--muted)}
+.arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;font-size:14px}
+.arrow:hover{background:var(--yellow);border-color:var(--yellow)}
+
+/* ===== CTA ===== */
+.cta{background:linear-gradient(90deg,rgba(14,14,14,.96),rgba(14,14,14,.82)),linear-gradient(135deg,#444,#111);color:#fff;padding:54px 0}
+.cta .wrap{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.cta h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;margin:8px 0 10px}
+.cta p{font-size:13.5px;color:#cfcfcf;max-width:560px}
+.cta .side{text-align:center}
+.cta .side small{display:block;font-size:11px;color:var(--muted-d);margin-top:10px;max-width:220px}
+
+/* ===== CONTACT ===== */
+.contact{background:var(--soft);padding:60px 0 70px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.c-left .eyebrow{margin-bottom:8px;display:block}
+.c-left h2{font-size:clamp(26px,3vw,34px);line-height:1.12;margin-bottom:12px}
+.c-left p{font-size:13px;color:#555;margin-bottom:18px;max-width:380px}
+.c-info{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:start}
+.c-list{display:grid;gap:12px}
+.c-list li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px}
+.c-list .ico{font-size:17px;color:var(--yellow);margin-top:2px}
+.c-list b{display:block;font-size:12px}
+.c-list span{color:var(--muted)}
+.map{aspect-ratio:1/1.25;border-radius:var(--radius);background:
+  repeating-linear-gradient(45deg,#dfe6dc 0 10px,#e9eee6 10px 20px);border:1px solid #d5d5d5;position:relative}
+.map::after{content:"";position:absolute;left:50%;top:44%;width:16px;height:16px;background:var(--yellow);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.form-card{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.form-card h3{font-size:18px;margin-bottom:4px}
+.form-card .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11.5px;font-weight:600;margin-bottom:5px}
+.field input{width:100%;font:inherit;font-size:13px;padding:11px 12px;border:1px solid #d9d9d9;border-radius:4px;background:#fff;color:var(--ink)}
+.field input::placeholder{color:#a3a3a3}
+.field input:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(253,185,19,.25)}
+.form-card .btn{width:100%;justify-content:center;padding:13px}
+.form-card .btn[disabled]{opacity:.7;cursor:wait}
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:4px;font-size:13px}
+.msg.ok{display:block;background:#e9f7ec;color:#18642b;border:1px solid #b8e3c2}
+.msg.err{display:block;background:#fdecec;color:#9b1c1c;border:1px solid #f4bcbc}
+
+/* ===== FOOTER ===== */
+footer{background:#101010;color:#cfcfcf;padding:44px 0 0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr 1fr;gap:30px;padding-bottom:34px}
+.f-grid p{font-size:12px;color:#9c9c9c;margin:14px 0;max-width:230px}
+.f-grid h5{font-family:Barlow,sans-serif;font-size:14px;color:#fff;margin-bottom:12px}
+.f-grid li{font-size:12px;margin-bottom:8px;color:#a9a9a9}
+.f-grid li a:hover{color:var(--yellow)}
+.social{display:flex;gap:8px}
+.social a{width:26px;height:26px;border:1px solid #3a3a3a;border-radius:4px;display:grid;place-items:center;font-size:12px}
+.social a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.f-bot{border-top:1px solid #262626;padding:14px 0;font-size:11px;color:#8c8c8c}
+.f-bot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* floating buttons */
+.float{position:fixed;right:18px;bottom:20px;z-index:50;display:grid;gap:10px;justify-items:end}
+.fab{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);position:relative}
+.fab.wa{background:#25d366}
+.fab.call{background:var(--yellow);color:var(--ink)}
+.fab.wa span{position:absolute;right:56px;background:#fff;color:#222;font-size:11px;padding:5px 9px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;font-family:Inter,sans-serif}
+.fab.wa:hover span,.fab.wa:focus-visible span{opacity:1}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1020px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .why .wrap,.process .wrap,.testi .wrap{grid-template-columns:1fr}
+  .why-grid,.steps{grid-template-columns:repeat(3,1fr);row-gap:26px}
+  .steps::before{display:none}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .proj.big{grid-column:span 2;grid-row:span 1}
+  .f-grid{grid-template-columns:1fr 1fr 1fr}
+  .f-grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .nav ul{position:absolute;top:78px;left:0;right:0;background:#161616;flex-direction:column;gap:0;padding:8px 24px 16px;display:none;border-top:1px solid #2a2a2a}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0}
+  .nav .btn-sm{display:none}
+  .burger{display:block}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .about .wrap,.sec-head,.contact .wrap,.cta .wrap{grid-template-columns:1fr}
+  .cta .side{text-align:left}
+  .t-track{grid-template-columns:1fr}
+  .arrow{display:none}
+}
+@media (max-width:560px){
+  .hero{min-height:660px}
+  .svc-grid,.proj-grid{grid-template-columns:1fr}
+  .proj.big{grid-column:auto}
+  .why-grid,.steps{grid-template-columns:1fr 1fr}
+  .c-info{grid-template-columns:1fr}
+  .map{aspect-ratio:16/10}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:18px 12px}
+  .stat .ico{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-5A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5l1-1.8-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 24 24"><path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 6v4M9 17v-3M15 17v-3"/><path d="M3 20h18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM12 9L4 17l3 3 8-8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+  <symbol id="i-chair" viewBox="0 0 24 24"><path d="M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><rect x="4" y="11" width="16" height="5" rx="2"/><path d="M6 16v4M18 16v4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/></symbol>
+</svg>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="#home" class="brand" aria-label="RK Constructions home">
+        <span class="brand-mark">RK</span>
+        <span><b>RK</b><small>CONSTRUCTIONS</small></span>
+      </a>
+      <ul id="menu">
+        <li><a href="#home" class="on">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-y btn-sm">Get a Quote <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="wrap">
+      <div class="eyebrow">RK Constructions</div>
+      <h1>Building Your Vision. Creating Your Future.</h1>
+      <p>We turn ideas, plans, and dreams into spaces built to last. From new homes to commercial projects and renovations, RK Constructions delivers quality workmanship, dependable service, and attention to every detail.</p>
+      <div class="btns">
+        <a href="#contact" class="btn btn-y">Get a Quote <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#projects" class="btn btn-o">View Our Projects</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll"><div class="wrap">SCROLL TO EXPLORE</div></div>
+</header>
+
+<!-- ================= STATS ================= -->
+<section class="stats" aria-label="Key figures">
+  <div class="wrap">
+    <div class="stat"><svg class="ico"><use href="#i-building"/></svg><div><strong>[XX+]</strong><span>Projects Completed</span></div></div>
+    <div class="stat"><svg class="ico"><use href="#i-cal"/></svg><div><strong>[XX+]</strong><span>Years of Experience</span></div></div>
+    <div class="stat"><svg class="ico"><use href="#i-users"/></svg><div><strong>[XX+]</strong><span>Happy Clients</span></div></div>
+    <div class="stat"><svg class="ico"><use href="#i-hat"/></svg><div><strong>[XX+]</strong><span>Skilled Professionals</span></div></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-img" role="img" aria-label="Modern home built by RK Constructions">
+      <div class="badge">QUALITY<br>SAFETY<br>TRUST</div>
+    </div>
+    <div>
+      <div class="eyebrow">About RK Constructions</div>
+      <h2>Building With Trust. Delivering With Excellence.</h2>
+      <p>RK Constructions is committed to delivering dependable construction solutions with a strong focus on quality, safety, workmanship, and customer satisfaction.</p>
+      <p>We believe every construction project is more than bricks, concrete, and steel &mdash; it is an investment in the future. Our approach combines careful planning, skilled execution, quality materials, and clear communication to bring each client's vision to life.</p>
+      <a href="#contact" class="btn btn-y">Discover Our Story <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2>Construction Solutions Designed Around Your Needs</h2>
+      </div>
+      <p>From the first idea to the final handover, RK Constructions provides construction and project services designed around residential and commercial requirements.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc"><span class="n">01</span><h3>Residential Construction</h3><svg class="ico"><use href="#i-home"/></svg><p>Build a home that reflects your lifestyle and vision with practical planning, quality construction, and attention to detail.</p><svg class="ico go"><use href="#i-arrow"/></svg></article>
+      <article class="svc"><span class="n">02</span><h3>Commercial Construction</h3><svg class="ico"><use href="#i-building"/></svg><p>Reliable construction solutions for offices, shops, commercial buildings, and business spaces.</p><svg class="ico go"><use href="#i-arrow"/></svg></article>
+      <article class="svc"><span class="n">03</span><h3>Building Renovation</h3><svg class="ico"><use href="#i-hammer"/></svg><p>Transform existing properties through thoughtful renovation and modernization.</p><svg class="ico go"><use href="#i-arrow"/></svg></article>
+      <article class="svc"><span class="n">04</span><h3>Interior &amp; Exterior Works</h3><svg class="ico"><use href="#i-chair"/></svg><p>Complete your project with professional interior and exterior finishing solutions.</p><svg class="ico go"><use href="#i-arrow"/></svg></article>
+      <article class="svc"><span class="n">05</span><h3>Structural Works</h3><svg class="ico"><use href="#i-layers"/></svg><p>Carefully planned structural solutions with a strong focus on quality and safety.</p><svg class="ico go"><use href="#i-arrow"/></svg></article>
+      <article class="svc"><span class="n">06</span><h3>Project Management</h3><svg class="ico"><use href="#i-clip"/></svg><p>Professional coordination from planning and execution through quality inspection and handover.</p><svg class="ico go"><use href="#i-arrow"/></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Our Projects</div>
+        <h2>Spaces We've Helped Bring to Life</h2>
+      </div>
+      <p>Every project has its own purpose, challenges, and story. Explore our work across residential construction, commercial projects, renovations, and interiors.</p>
+    </div>
+    <div class="pills" role="group" aria-label="Filter projects">
+      <button class="pill on" data-f="all">All</button>
+      <button class="pill" data-f="residential">Residential</button>
+      <button class="pill" data-f="commercial">Commercial</button>
+      <button class="pill" data-f="renovation">Renovation</button>
+      <button class="pill" data-f="interior">Interior</button>
+    </div>
+    <div class="proj-grid" id="projGrid">
+      <article class="proj big" data-cat="residential"><span class="tag">Residential</span><h3>Modern Family Residence</h3><span class="loc">[Project Location]</span><p>A thoughtfully planned residential project designed around comfort, functionality, and lasting quality.</p></article>
+      <article class="proj" data-cat="commercial"><span class="tag">Commercial</span><h3>Corporate Office Building</h3><span class="loc">[Project Location]</span><p>A modern workspace designed for productivity, efficiency, and growth.</p></article>
+      <article class="proj" data-cat="renovation"><span class="tag">Renovation</span><h3>Home Renovation</h3><span class="loc">[Project Location]</span><p>Breathing new life into existing spaces with modern upgrades.</p></article>
+      <article class="proj" data-cat="interior"><span class="tag">Interior</span><h3>Luxury Interior Project</h3><span class="loc">[Project Location]</span><p>Elegant interiors crafted with quality, style, and functionality.</p></article>
+      <article class="proj" data-cat="commercial"><span class="tag">Commercial</span><h3>Retail Complex</h3><span class="loc">[Project Location]</span><p>A well-planned commercial space built for business and community.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Why RK Constructions</div>
+      <h2 id="why-h">Built on Quality. Driven by Trust.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><svg class="ico"><use href="#i-box"/></svg><h4>Quality Materials</h4><p>We prioritize durable, reliable materials and careful workmanship.</p></div>
+      <div class="why-item"><svg class="ico"><use href="#i-hat"/></svg><h4>Experienced Team</h4><p>Practical construction expertise combined with commitment to quality.</p></div>
+      <div class="why-item"><svg class="ico"><use href="#i-tag"/></svg><h4>Transparent Pricing</h4><p>Clear communication around requirements and processes.</p></div>
+      <div class="why-item"><svg class="ico"><use href="#i-clock"/></svg><h4>On-Time Completion</h4><p>Careful planning and coordination toward agreed timelines.</p></div>
+      <div class="why-item"><svg class="ico"><use href="#i-shield"/></svg><h4>Safety First</h4><p>A strong focus on safe working practices throughout the project.</p></div>
+      <div class="why-item"><svg class="ico"><use href="#i-smile"/></svg><h4>Customer Satisfaction</h4><p>We listen, communicate, and work toward results our clients can be proud of.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Our Process</div>
+      <h2>From Idea to Reality</h2>
+      <p class="lead">A well-organized process makes the construction journey easier.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>Consultation</h4><p>We understand your requirements, ideas, budget, and project goals.</p></div>
+      <div class="step"><div class="num">02</div><h4>Planning</h4><p>We study the requirements and create a clear execution plan.</p></div>
+      <div class="step"><div class="num">03</div><h4>Design</h4><p>The project is developed into a practical design around your needs.</p></div>
+      <div class="step"><div class="num">04</div><h4>Construction</h4><p>Our team executes the project with careful coordination and workmanship.</p></div>
+      <div class="step"><div class="num">05</div><h4>Quality Inspection</h4><p>Completed work is reviewed against project expectations.</p></div>
+      <div class="step"><div class="num">06</div><h4>Handover</h4><p>The finished project is delivered and handed over.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testi" id="testimonials">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Client Experiences</div>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="t-wrap">
+      <button class="arrow" aria-label="Previous">&#8249;</button>
+      <div class="t-track">
+        <figure class="t-card"><div class="q">&ldquo;</div><p>[Replace this text with a genuine client testimonial about their experience with RK Constructions.]</p><strong>&mdash; [Client Name]</strong><span>Residential Project</span></figure>
+        <figure class="t-card"><div class="q">&ldquo;</div><p>[Replace this text with a genuine client testimonial about their experience with RK Constructions.]</p><strong>&mdash; [Client Name]</strong><span>Commercial Project</span></figure>
+        <figure class="t-card"><div class="q">&ldquo;</div><p>[Replace this text with a genuine client testimonial about their experience with RK Constructions.]</p><strong>&mdash; [Client Name]</strong><span>Renovation Project</span></figure>
+      </div>
+      <button class="arrow" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA (payment link) ================= -->
+<section class="cta" id="start">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Start Your Project</div>
+      <h2>Ready to Build Your Dream Project?</h2>
+      <p>Whether you're planning a new home, commercial building, renovation, or structural project, RK Constructions is ready to hear your ideas.</p>
+    </div>
+    <div class="side">
+      <a class="btn btn-y" id="payBtn" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Get a Free Consultation <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <small>Let's turn your vision into a space built for the future.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="c-left">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>Let's Build Something Great Together</h2>
+      <p>Have a construction project in mind? Tell us what you're planning and we'll get in touch with you.</p>
+      <div class="c-info">
+        <ul class="c-list">
+          <li><svg class="ico"><use href="#i-pin"/></svg><div><b>Address</b><span>[Company Address]</span></div></li>
+          <li><svg class="ico"><use href="#i-phone"/></svg><div><b>Phone</b><span>[Phone Number]</span></div></li>
+          <li><svg class="ico"><use href="#i-mail"/></svg><div><b>Email</b><span>[Email Address]</span></div></li>
+          <li><svg class="ico"><use href="#i-wa"/></svg><div><b>WhatsApp</b><span>[WhatsApp Number]</span></div></li>
+        </ul>
+        <div class="map" role="img" aria-label="Map placeholder"></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Send Us an Enquiry</h3>
+      <p class="sub">Share your details and our team will contact you.</p>
+      <form id="enquiryForm" novalidate>
+        <div class="field"><label for="name">Full Name</label><input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" required></div>
+        <button class="btn btn-y" id="submitBtn" type="submit">Submit Enquiry</button>
+        <div id="formMsg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#home" class="brand"><span class="brand-mark">RK</span><span><b style="color:#fff">RK</b><small>CONSTRUCTIONS</small></span></a>
+        <p>Building Your Vision. Creating Your Future. Quality construction solutions you can trust.</p>
+        <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">in</a><a href="#" aria-label="YouTube">&#9654;</a><a href="#" aria-label="LinkedIn">li</a></div>
+      </div>
+      <div><h5>Company</h5><ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h5>Services</h5><ul><li>Residential Construction</li><li>Commercial Construction</li><li>Renovation</li><li>Interior &amp; Exterior Works</li><li>Structural Works</li><li>Project Management</li></ul></div>
+      <div><h5>Contact</h5><ul><li>[Company Address]</li><li>[Phone Number]</li><li>[Email Address]</li></ul></div>
+      <div><h5>Follow Us</h5><ul><li>Instagram</li><li>Facebook</li><li>YouTube</li><li>LinkedIn</li></ul></div>
+    </div>
+  </div>
+  <div class="f-bot"><div class="wrap"><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span><span>&copy; 2026 RK Constructions. All Rights Reserved.</span></div></div>
+</footer>
+
+<!-- floating actions -->
+<div class="float">
+  <a class="fab wa" href="#" aria-label="Chat on WhatsApp"><span>Chat on WhatsApp</span><svg class="ico"><use href="#i-wa"/></svg></a>
+  <a class="fab call" href="tel:" aria-label="Call us"><svg class="ico"><use href="#i-phone"/></svg></a>
+</div>
+
+<script>
+(function () {
+  // ---- Apps Script endpoint (Google Sheets) ----
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHU-o4UpGrEMRUjWx4374NfrjSdNJmNEzHNekXlblu2vGe_HRKgYNejMHkwWiO7l_M2g/exec";
+
+  var form = document.getElementById("enquiryForm");
+  var btn = document.getElementById("submitBtn");
+  var msg = document.getElementById("formMsg");
+
+  function showSuccess() {
+    btn.disabled = false;
+    btn.textContent = "Submit Enquiry";
+    msg.className = "msg ok";
+    msg.textContent = "Thank you! Your enquiry has been sent. We will contact you shortly.";
+    form.reset();
+  }
+  function showError() {
+    btn.disabled = false;
+    btn.textContent = "Submit Enquiry";
+    msg.className = "msg err";
+    msg.textContent = "Something went wrong. Please check your connection and try again.";
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var phone = form.phone.value.trim();
+
+    if (!name || !email || !phone) {
+      msg.className = "msg err";
+      msg.textContent = "Please fill in your name, email and phone number.";
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.className = "msg err";
+      msg.textContent = "Please enter a valid email address.";
+      return;
+    }
+    if (phone.replace(/\D/g, "").length < 7) {
+      msg.className = "msg err";
+      msg.textContent = "Please enter a valid phone number.";
+      return;
+    }
+
+    msg.className = "msg";
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () { showSuccess(); })
+      .catch(function () { showError(); });
+  });
+
+  // ---- mobile menu ----
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  burger.addEventListener("click", function () {
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  });
+
+  // ---- project filter ----
+  var pills = document.querySelectorAll(".pill");
+  var cards = document.querySelectorAll(".proj");
+  var grid = document.getElementById("projGrid");
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () {
+      pills.forEach(function (x) { x.classList.remove("on"); });
+      p.classList.add("on");
+      var f = p.getAttribute("data-f");
+      grid.classList.toggle("filtered", f !== "all");
+      cards.forEach(function (c) {
+        c.classList.toggle("hide", f !== "all" && c.getAttribute("data-cat") !== f);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
